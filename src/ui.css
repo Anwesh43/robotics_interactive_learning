@@ -51,6 +51,7 @@ progress::-webkit-progress-bar { background: #d9e0e6; }
 progress::-webkit-progress-value { background: var(--track, var(--ink)); }
 progress::-moz-progress-bar { background: var(--track, var(--ink)); }
 .track ol { list-style: none; margin: 0 0 1.25rem; padding: 0; border-top: 1px solid var(--line); }
+.track ol:empty { display: none; }
 .track li { display: flex; gap: .65rem; align-items: baseline; border-bottom: 1px solid var(--line); }
 .track li a { flex: 1; padding: .5rem 0; text-decoration: none; }
 .track li a:hover { color: var(--track); text-decoration: underline; }
