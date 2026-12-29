@@ -1,0 +1,26 @@
+{
+  "name": "robotics-interactive-learning",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/lang-xml": "^6.1.0",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource/spline-sans-mono": "^6.0.1",
+    "codemirror": "^6.0.2",
+    "marked": "^18.4.5",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
