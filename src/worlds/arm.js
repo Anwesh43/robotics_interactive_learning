@@ -10,7 +10,7 @@ const CUBE_HOME = [0.6, 0.04, 0.25];
 const BIN = { x: -0.1, z: -0.6, half: 0.15 };
 const NAMES = JOINTS.map((j) => j.name);
 
-function buildArm(scene) {
+export function buildArm(scene) {
   const pivots = [];
   let parent = scene;
   for (const j of JOINTS) {

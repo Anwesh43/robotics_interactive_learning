@@ -4,16 +4,17 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 /**
  * Shared three.js setup: renderer, lights, orbit camera, resize handling and render loop.
  * Units are metres. Pass zUp for robotics/MuJoCo conventions (default is three's Y-up).
+ * background: null makes the canvas transparent. pauseOffscreen stops ticking while scrolled out of view.
  * createStage(el, {position, target, zUp, background}) -> {scene, camera, renderer, controls, onTick(fn(dt, t)), dispose}
  */
-export function createStage(el, { position = [3, 3, 4], target = [0, 0, 0], zUp = false, background = 0xe4e9ed } = {}) {
+export function createStage(el, { position = [3, 3, 4], target = [0, 0, 0], zUp = false, background = 0xe4e9ed, pauseOffscreen = false } = {}) {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(background);
+  if (background !== null) scene.background = new THREE.Color(background);
   const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 200);
   if (zUp) camera.up.set(0, 0, 1);
   camera.position.set(...position);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: background === null });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.domElement.style.display = 'block';
@@ -43,12 +44,17 @@ export function createStage(el, { position = [3, 3, 4], target = [0, 0, 0], zUp 
   observer.observe(el);
   resize();
 
+  let visible = true;
+  const inView = pauseOffscreen && new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+  if (inView) inView.observe(el);
+
   const ticks = new Set();
   let last = performance.now();
   const start = last;
   renderer.setAnimationLoop((now) => {
     const dt = Math.min(Math.max((now - last) / 1000, 0), 0.05);
     last = now;
+    if (!visible) return;
     ticks.forEach((fn) => fn(dt, (now - start) / 1000));
     controls.update();
     renderer.render(scene, camera);
@@ -60,6 +66,7 @@ export function createStage(el, { position = [3, 3, 4], target = [0, 0, 0], zUp 
     dispose() {
       renderer.setAnimationLoop(null);
       observer.disconnect();
+      if (inView) inView.disconnect();
       controls.dispose();
       scene.traverse((o) => {
         o.geometry?.dispose();
