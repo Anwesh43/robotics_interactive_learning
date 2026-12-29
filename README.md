@@ -42,4 +42,6 @@ Tests:
 .venv/bin/python -m unittest discover tests && .venv/bin/python tests/check_lessons.py && npm test
 ```
 
+Home page images are screenshots in `src/img/`. Parallax and reveal effects live in `src/motion.js` and switch off when the visitor prefers reduced motion.
+
 A lesson is a folder, `content/<track>/<module_name>/`, holding `lesson.json` (`title`, `order`, optional `demo`), `lesson.md`, `starter.py`, `solution.py` and `check.py`. The folder name is the module name that `check.py` imports.

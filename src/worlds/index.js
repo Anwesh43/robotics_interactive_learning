@@ -6,6 +6,8 @@ import arm from './arm.js';
 import hand from './hand.js';
 import humanoid from './humanoid.js';
 import rover from './rover.js';
+import { photo } from '../pages/photo.js';
+import { parallax, reveal } from '../motion.js';
 import './worlds.css';
 
 const WORLDS = [arm, hand, humanoid, rover];
@@ -21,7 +23,10 @@ export async function mount(el, id) {
     h('ul', { class: 'world-list' }, WORLDS.map((w) => {
       const c = challenges.find((x) => x.route === `#/worlds/${w.id}`);
       return h('li', {}, h('a', { href: `#/worlds/${w.id}` },
-        h('h2', {}, w.title), h('p', {}, w.intro),
-        h('p', { class: 'hint' }, `${c && isDone(c.key) ? 'Done' : 'Challenge'}: ${c?.title}`)));
+        photo(w.id),
+        h('div', {}, h('h2', {}, w.title), h('p', {}, w.intro),
+          h('p', { class: 'hint' }, `${c && isDone(c.key) ? 'Done' : 'Challenge'}: ${c?.title}`))));
     }))));
+  const cleanups = [parallax(el), reveal(el.querySelectorAll('.world-list li'))];
+  return () => cleanups.forEach((fn) => fn());
 }

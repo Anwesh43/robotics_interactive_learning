@@ -1,4 +1,4 @@
-import '@fontsource-variable/archivo';
+import '@fontsource-variable/rethink-sans';
 import '@fontsource/spline-sans-mono';
 import './ui.css';
 import { api } from './api.js';
@@ -29,7 +29,10 @@ async function route() {
   scrollTo(0, 0);
   document.querySelectorAll('.top nav a').forEach((a) => {
     const target = a.getAttribute('href');
-    a.toggleAttribute('aria-current', location.hash === target || location.hash.startsWith(target + '/'));
+    if (location.hash === target || location.hash.startsWith(target + '/')) {
+      a.setAttribute('aria-current', 'page');
+      a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    } else a.removeAttribute('aria-current');
   });
   try {
     if (!pages[name]) throw new Error("This page doesn't exist.");
